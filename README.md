@@ -1,6 +1,8 @@
 # AI Security Lab
 
-A 3D website about AI security, built with Vite and Three.js. It covers the OWASP Top 10 for LLM Applications (2025), shows defense in depth, includes a simulated prompt-injection demo, and integrates the [Swarm Rebuild](https://github.com/DhvanilPatel/swarm-cursors) Chrome extension.
+A website about AI security (the OWASP Top 10 for LLM Applications, 2025), built on the Swarm cursor engine.
+
+The page is a normal, static site. Its build animation is the Swarm Rebuild engine: press **Build this page with the swarm** and cursors snapshot the live DOM, wipe the page, and rebuild it piece by piece with crosshair boxes, typed text, pen-tool lines, ruler guides and duplicates. Sound is synthesized in the browser. **Go live** returns the real, clickable page.
 
 ## Run it
 
@@ -15,20 +17,21 @@ npm run preview   # serve dist/ on http://localhost:4173
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | All page content and sections |
-| `src/scene.js` | Three.js hero: a protected core, orbit rings, and a flocking swarm of cursor agents that scatter from the pointer |
-| `src/ui.js` | Scroll reveals, 3D tilt cards, the pointer-driven defense stack, and the guardrail demo |
-| `src/style.css` | Styles, including the responsive and reduced-motion rules |
-| `public/favicon.svg` | Site icon |
+| `index.html` | All page content: hero, risk cards, defense layers, guardrail demo, checklist |
+| `public/swarm/swarm.js` | The Swarm Rebuild engine, copied unchanged from `DhvanilPatel/swarm-cursors/swarm-rebuild/swarm.js` (commit `eef4b5e`) |
+| `src/main.js` | Loads the engine on the build button. A second press toggles it off, the same way the extension's icon does |
+| `src/ui.js` | The guardrail demo (a scripted simulation, no model is called) |
+| `src/style.css` | Light "design canvas" styling in the Swarm palette |
 
-## Integration with Swarm Rebuild
+## How the page fits the engine
 
-The extension rebuilds any normal web page, including this one. The "Swarm Rebuild" section links to the Chrome Web Store listing, explains how to use the extension, and embeds its demo image from the upstream repository.
+The engine rebuilds whatever the DOM looks like, so the layout is kept simple enough to capture well: flat cards with borders, a single left edge for ruler guides, repeated card markup (which the engine turns into duplicates), and real text. Avoid WebGL, video and heavy 3D transforms, since the engine can't rebuild those (see the upstream README, "Limits").
 
-The site and the extension are separate. The site does not contain or call the extension's code, and no data passes between them. The upstream repository has no license yet, so its code is not reused here.
+The engine waits for scrolling to unlock work below the fold. Scroll, or use **Tour**, to keep it building.
 
-## Notes
+## License and credit
 
-- The guardrail demo is a scripted simulation. No model is called.
-- Under `prefers-reduced-motion`, the hero draws a still frame instead of animating.
-- If WebGL is unavailable, the hero falls back to a CSS gradient.
+- The engine is adapted from Joel Califa's [Swarm](https://califa.github.io/swarm-site/). The upstream repository, [`swarm-cursors`](https://github.com/DhvanilPatel/swarm-cursors), has **no license yet** and asks that reuse be checked with Joel Califa first.
+- This repository copies that code verbatim. Before publishing this site or reusing the code, get permission from the upstream author and from Joel Califa.
+- OWASP content is summarized from the [OWASP Top 10 for LLM Applications (2025)](https://genai.owasp.org/llm-top-10/).
+- The guardrail demo is an educational simulation, not a security audit.

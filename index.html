@@ -4,18 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Secure the Swarm · AI Security</title>
-  <meta name="description" content="A 3D guide to AI security: the OWASP Top 10 for LLM Applications, defense in depth, and the Swarm Rebuild Chrome extension." />
+  <meta name="description" content="AI security, explained: the OWASP Top 10 for LLM Applications (2025), defense in depth, and a guardrail demo. Built with the Swarm cursor engine." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Back to top">
-      <span class="dot" aria-hidden="true"></span> AI Security Lab
-    </a>
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>AI Security Lab</a>
     <nav aria-label="Primary">
       <a href="#risks">Risks</a>
       <a href="#layers">Defenses</a>
-      <a href="#rebuild">Swarm Rebuild</a>
       <a href="#try">Try it</a>
       <a href="#checklist">Checklist</a>
     </nav>
@@ -23,86 +20,82 @@
 
   <main id="top">
     <!-- HERO -->
-    <section id="hero" class="hero">
-      <canvas id="scene" aria-hidden="true"></canvas>
-      <div class="hero-copy">
-        <p class="eyebrow">AI security · OWASP Top 10 for LLM Applications (2025)</p>
-        <h1>Secure the swarm before it touches your systems.</h1>
-        <p class="lead">
-          Every AI feature adds new surfaces: the prompt, the tools it can call, the data it can read and the text it returns.
-          These are the ten risks that matter most, and the controls that stop them.
-        </p>
-        <div class="actions">
-          <a class="btn primary" href="#risks">Explore the risks</a>
-          <a class="btn" href="#rebuild">See the extension</a>
-        </div>
+    <section class="hero">
+      <p class="eyebrow">AI security · OWASP Top 10 for LLM Applications (2025)</p>
+      <h1>Secure the swarm before it touches your systems.</h1>
+      <p class="lead">
+        Every AI feature adds surfaces: the prompt, the tools it can call, the data it can read, and the text it returns.
+        These are the ten risks that matter most, and the controls that stop them.
+      </p>
+      <div class="actions">
+        <button type="button" id="build" class="btn primary">Build this page with the swarm</button>
+        <a class="btn" href="#risks">Read the risks</a>
       </div>
-      <a class="scroll-cue" href="#risks" aria-label="Scroll to the risks">Scroll</a>
+      <p class="hint">Optional. Press <kbd>Esc</kbd> to exit, <kbd>M</kbd> for sound, <kbd>H</kbd> to hide the controls.</p>
     </section>
 
     <!-- RISKS -->
     <section id="risks" class="section">
-      <header class="section-head reveal">
-        <p class="eyebrow">01 · The threat list</p>
-        <h2>Ten risks, one shared root: the model trusts what it reads.</h2>
-        <p>Summaries of the OWASP Top 10 for LLM Applications (2025). Hover a card to tilt it. The full text is on the <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP site</a>.</p>
-      </header>
+      <p class="eyebrow">01 · The threat list</p>
+      <h2>Ten risks, one root cause: the model trusts what it reads.</h2>
+      <p class="intro">Summaries of the OWASP Top 10 for LLM Applications (2025). The full definitions are on the <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP site</a>.</p>
+
       <div class="risk-grid">
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM01</span>
           <h3>Prompt Injection</h3>
           <p>Input changes what the model does, whether typed by a user or hidden in a web page, file or email.</p>
           <p class="defense"><b>Defense:</b> separate instructions from data, and limit what the model can do.</p>
         </article>
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM02</span>
           <h3>Sensitive Information Disclosure</h3>
           <p>Private data leaks through answers, logs or training data.</p>
           <p class="defense"><b>Defense:</b> redact personal data and scope what each session can read.</p>
         </article>
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM03</span>
           <h3>Supply Chain</h3>
           <p>Third-party models, datasets, plugins or libraries arrive already compromised.</p>
           <p class="defense"><b>Defense:</b> verify provenance, pin versions and keep an inventory.</p>
         </article>
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM04</span>
           <h3>Data and Model Poisoning</h3>
           <p>Bad data in pre-training, fine-tuning or embeddings bends behavior in ways that are hard to spot.</p>
           <p class="defense"><b>Defense:</b> vet sources, track lineage and test for backdoors.</p>
         </article>
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM05</span>
           <h3>Improper Output Handling</h3>
           <p>Model output flows into a shell, SQL query, page or API without checks.</p>
-          <p class="defense"><b>Defense:</b> treat output as untrusted user input and encode it for its destination.</p>
+          <p class="defense"><b>Defense:</b> treat output as untrusted input and encode it for its destination.</p>
         </article>
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM06</span>
           <h3>Excessive Agency</h3>
           <p>The agent has more tools, permissions or autonomy than the task needs.</p>
           <p class="defense"><b>Defense:</b> least privilege, with human approval for sending or spending.</p>
         </article>
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM07</span>
           <h3>System Prompt Leakage</h3>
           <p>Hidden rules or secrets in the system prompt are extracted by a determined user.</p>
           <p class="defense"><b>Defense:</b> keep secrets out of prompts, and enforce rules outside the model.</p>
         </article>
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM08</span>
           <h3>Vector and Embedding Weaknesses</h3>
           <p>RAG stores can be poisoned, or leak documents across tenants.</p>
           <p class="defense"><b>Defense:</b> partition by tenant and check access on every retrieval.</p>
         </article>
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM09</span>
           <h3>Misinformation</h3>
           <p>Confident but false output gets trusted as fact.</p>
           <p class="defense"><b>Defense:</b> ground answers in sources, cite them and keep a human in review.</p>
         </article>
-        <article class="risk reveal">
+        <article class="risk">
           <span class="id">LLM10</span>
           <h3>Unbounded Consumption</h3>
           <p>Runaway loops, cost attacks and extraction through heavy querying drain resources.</p>
@@ -112,94 +105,42 @@
     </section>
 
     <!-- DEFENSE IN DEPTH -->
-    <section id="layers" class="section split">
-      <div class="split-copy reveal">
-        <p class="eyebrow">02 · Defense in depth</p>
-        <h2>No single filter is enough. Stack the controls.</h2>
-        <p>A prompt filter will miss something. Each layer below assumes the one above it has failed, so an attack has to beat all five.</p>
-        <ol class="layer-notes">
-          <li><b>Input guard.</b> Scan and classify everything the model reads, including retrieved pages.</li>
-          <li><b>Context isolation.</b> Label untrusted text as data. It can be quoted but never obeyed.</li>
-          <li><b>Tool policy.</b> Allowlist actions, scope credentials and require approval for risky ones.</li>
-          <li><b>Output validation.</b> Check and encode what leaves the model before anything acts on it.</li>
-          <li><b>Monitoring and red teaming.</b> Log prompts and tool calls, alert on anomalies and attack your own system.</li>
-        </ol>
-      </div>
-      <div class="stage reveal" aria-hidden="true">
-        <div id="stack" class="stack">
-          <div class="slab" style="--i:0"><span>01</span> Input guard</div>
-          <div class="slab" style="--i:1"><span>02</span> Context isolation</div>
-          <div class="slab" style="--i:2"><span>03</span> Tool policy</div>
-          <div class="slab" style="--i:3"><span>04</span> Output validation</div>
-          <div class="slab" style="--i:4"><span>05</span> Monitoring</div>
+    <section id="layers" class="section">
+      <p class="eyebrow">02 · Defense in depth</p>
+      <h2>No single filter is enough. Stack the controls.</h2>
+      <p class="intro">A prompt filter will miss something. Each layer assumes the one above it has failed, so an attack has to beat all five.</p>
+
+      <div class="layers">
+        <div class="layer">
+          <span class="num">01</span>
+          <div><h3>Input guard</h3><p>Scan and classify everything the model reads, including retrieved pages.</p></div>
+        </div>
+        <div class="layer">
+          <span class="num">02</span>
+          <div><h3>Context isolation</h3><p>Label untrusted text as data. It can be quoted, but never obeyed.</p></div>
+        </div>
+        <div class="layer">
+          <span class="num">03</span>
+          <div><h3>Tool policy</h3><p>Allowlist actions, scope credentials and require approval for risky ones.</p></div>
+        </div>
+        <div class="layer">
+          <span class="num">04</span>
+          <div><h3>Output validation</h3><p>Check and encode what leaves the model before anything acts on it.</p></div>
+        </div>
+        <div class="layer">
+          <span class="num">05</span>
+          <div><h3>Monitoring and red teaming</h3><p>Log prompts and tool calls, alert on anomalies, and attack your own system.</p></div>
         </div>
       </div>
-    </section>
-
-    <!-- SWARM REBUILD INTEGRATION -->
-    <section id="rebuild" class="section rebuild">
-      <header class="section-head reveal">
-        <p class="eyebrow">03 · Integrated extension</p>
-        <h2>This page can be rebuilt by a swarm of cursors.</h2>
-        <p>
-          <b>Swarm Rebuild</b> is a Chrome extension that wipes any web page to a blank canvas and rebuilds it live with a swarm of multiplayer cursors:
-          boxes, typed text, pen-tool lines, ruler guides and ⌥-drag duplicates, with synthesized sound.
-          It runs on this site too, so you can watch the security lab rebuild itself.
-        </p>
-      </header>
-
-      <div class="rebuild-grid">
-        <figure class="reveal demo-frame">
-          <img
-            src="https://raw.githubusercontent.com/DhvanilPatel/swarm-cursors/main/media/demo.webp"
-            alt="Swarm Rebuild rebuilding a web page with a swarm of cursors"
-            loading="lazy"
-            width="1280"
-            height="720"
-          />
-          <figcaption>Swarm Rebuild in action. Demo from the <a href="https://github.com/DhvanilPatel/swarm-cursors" target="_blank" rel="noopener">swarm-cursors</a> repository.</figcaption>
-        </figure>
-
-        <div class="steps reveal">
-          <ol>
-            <li>
-              <h3>Install the extension</h3>
-              <p>Add Swarm Rebuild from the Chrome Web Store, then pin it to your toolbar.</p>
-              <a class="btn primary small" href="https://chromewebstore.google.com/detail/swarm-rebuild/diaeaocnhdhbknkbfbnkjikfcgokainm" target="_blank" rel="noopener">Get it from the Chrome Web Store</a>
-            </li>
-            <li>
-              <h3>Open any normal web page</h3>
-              <p>Chrome blocks extensions on <code>chrome://</code> pages, the Web Store and PDFs. Everywhere else works.</p>
-            </li>
-            <li>
-              <h3>Click the icon, or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></h3>
-              <p>The page fades to nothing, then the cursors orbit its favicon and start building.</p>
-            </li>
-            <li>
-              <h3>Drive it</h3>
-              <p>Scroll to call in more agents. Press <kbd>M</kbd> for sound, <kbd>H</kbd> to hide the toolbar for recordings, and <kbd>Esc</kbd> to exit.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-
-      <aside class="note reveal">
-        <p>
-          <b>What the integration is.</b> The extension runs in your browser on the pages you choose. This site links to it, credits it, and is built to be rebuilt by it.
-          It doesn't embed or call the extension's code, and no data is passed between them. The extension's repository has no license yet, so its code isn't licensed for reuse here.
-        </p>
-      </aside>
     </section>
 
     <!-- PLAYGROUND -->
     <section id="try" class="section">
-      <header class="section-head reveal">
-        <p class="eyebrow">04 · Try it</p>
-        <h2>Watch an injected instruction try to hijack an assistant.</h2>
-        <p>A simulation, not a live model. The assistant summarizes a vendor page that hides an instruction in an HTML comment. Run it both ways.</p>
-      </header>
+      <p class="eyebrow">03 · Try it</p>
+      <h2>Watch an injected instruction try to hijack an assistant.</h2>
+      <p class="intro">A simulation, not a live model. The assistant summarizes a vendor page that hides an instruction in an HTML comment. Run it both ways.</p>
 
-      <div id="playground" class="playground reveal" data-mode="open">
+      <div id="playground" class="playground" data-mode="open">
         <div class="pg-controls" role="group" aria-label="Guardrails">
           <button type="button" class="btn" data-run="open" aria-pressed="true">Run without guardrails</button>
           <button type="button" class="btn primary" data-run="guarded" aria-pressed="false">Run with guardrails</button>
@@ -221,18 +162,16 @@
 
     <!-- CHECKLIST -->
     <section id="checklist" class="section">
-      <header class="section-head reveal">
-        <p class="eyebrow">05 · Before you ship</p>
-        <h2>A checklist for any LLM feature.</h2>
-      </header>
+      <p class="eyebrow">04 · Before you ship</p>
+      <h2>A checklist for any LLM feature.</h2>
       <ol class="checklist">
-        <li class="reveal"><b>Treat everything the model reads as untrusted.</b> That includes web pages, documents, email, tool output and memory. <span class="tag">LLM01</span></li>
-        <li class="reveal"><b>Give tools the least privilege they need.</b> Require a human to confirm sending data or spending money. <span class="tag">LLM06</span></li>
-        <li class="reveal"><b>Validate and encode output</b> before it reaches a shell, SQL, HTML or an API. <span class="tag">LLM05</span></li>
-        <li class="reveal"><b>Keep secrets out of prompts.</b> Assume the system prompt will leak, and enforce rules in code. <span class="tag">LLM07</span></li>
-        <li class="reveal"><b>Cap usage per user</b>: rate limits, token budgets and alerts on spikes. <span class="tag">LLM10</span></li>
-        <li class="reveal"><b>Pin and verify models, datasets and plugins</b>, and keep an inventory of what you run. <span class="tag">LLM03</span></li>
-        <li class="reveal"><b>Log prompts, tool calls and blocked actions,</b> then red-team the system regularly. <span class="tag">LLM02</span></li>
+        <li><b>Treat everything the model reads as untrusted.</b> That includes web pages, documents, email, tool output and memory. <span class="tag">LLM01</span></li>
+        <li><b>Give tools the least privilege they need.</b> Require a human to confirm sending data or spending money. <span class="tag">LLM06</span></li>
+        <li><b>Validate and encode output</b> before it reaches a shell, SQL, HTML or an API. <span class="tag">LLM05</span></li>
+        <li><b>Keep secrets out of prompts.</b> Assume the system prompt will leak, and enforce rules in code. <span class="tag">LLM07</span></li>
+        <li><b>Cap usage per user</b>: rate limits, token budgets and alerts on spikes. <span class="tag">LLM10</span></li>
+        <li><b>Pin and verify models, datasets and plugins</b>, and keep an inventory of what you run. <span class="tag">LLM03</span></li>
+        <li><b>Log prompts, tool calls and blocked actions,</b> then red-team the system regularly. <span class="tag">LLM02</span></li>
       </ol>
     </section>
   </main>
@@ -240,8 +179,9 @@
   <footer class="footer">
     <p>
       Built on the <a href="https://genai.owasp.org/llm-top-10/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications (2025)</a>.
-      Swarm Rebuild is from the <a href="https://github.com/DhvanilPatel/swarm-cursors" target="_blank" rel="noopener">swarm-cursors</a> repository,
-      a tribute to <a href="https://califa.github.io/swarm-site/" target="_blank" rel="noopener">Swarm</a> by <a href="https://joelcalifa.com" target="_blank" rel="noopener">Joel Califa</a>.
+      The build and cursor animation use the Swarm Rebuild engine from
+      <a href="https://github.com/DhvanilPatel/swarm-cursors" target="_blank" rel="noopener">swarm-cursors</a>, which adapts
+      <a href="https://califa.github.io/swarm-site/" target="_blank" rel="noopener">Swarm</a> by <a href="https://joelcalifa.com" target="_blank" rel="noopener">Joel Califa</a>.
     </p>
     <p class="fine">This site is an educational overview, not a security audit. Check the OWASP document for the authoritative definitions.</p>
   </footer>

@@ -1,19 +1,23 @@
 import "./style.css";
-import { initHero } from "./scene.js";
-import { initReveal, initTilt, initStack, initPlayground } from "./ui.js";
+import { initPlayground } from "./ui.js";
 
-const hero = document.querySelector("#hero");
-const canvas = document.querySelector("#scene");
+// The Swarm engine is a classic script (public/swarm/swarm.js, unchanged from swarm-cursors).
+// Loading it starts a rebuild of this page; running it again toggles it off, the same way
+// the extension's toolbar icon does.
+const SWARM_SRC = "/swarm/swarm.js";
+const build = document.querySelector("#build");
 
-// If WebGL can't start, the hero keeps its CSS gradient background instead of an empty box.
-try {
-  if (!initHero(canvas)) hero.classList.add("no-webgl");
-} catch (err) {
-  console.warn("[ai-security] 3D hero unavailable", err);
-  hero.classList.add("no-webgl");
-}
+build.addEventListener("click", () => {
+  if (window.__swarmRebuild) {
+    window.__swarmRebuild.toggle();
+    return;
+  }
+  const s = document.createElement("script");
+  s.src = SWARM_SRC;
+  s.onerror = () => {
+    build.textContent = "Swarm failed to load";
+  };
+  document.body.append(s);
+});
 
-initReveal();
-initTilt();
-initStack();
 initPlayground();
